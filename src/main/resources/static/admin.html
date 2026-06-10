@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Casas Sociales</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="index.html">🏛️ Casas Sociales <span>| Admin</span></a>
+    <div class="navbar-links">
+        <span id="navNombre" style="color:rgba(255,255,255,0.75);font-size:0.85rem;padding:7px 10px;"></span>
+        <a href="index.html">Ver sitio</a>
+        <button onclick="logout()">Salir</button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div id="mensajeAdmin" class="mensaje"></div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h2 id="tituloCasa">Mi Casa Social</h2>
+                <span class="sub" id="subtituloCasa"></span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="abrirModalActividad()">+ Nueva Actividad</button>
+        </div>
+        <div class="panel-body">
+
+            <!-- Cronograma semana -->
+            <div id="cronogramaAdmin"></div>
+
+            <div style="margin-top:20px;">
+                <div class="panel-header" style="padding:0 0 12px 0;border-bottom:1px solid var(--gris-borde);">
+                    <h2 style="font-size:0.9rem;">Todas las actividades</h2>
+                </div>
+                <div class="tabla-wrap" style="margin-top:14px;">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Actividad</th>
+                            <th>Responsable</th>
+                            <th>Día</th>
+                            <th>Horario</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tablaActividades"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL ACTIVIDAD -->
+<div class="modal-overlay" id="modalActividad">
+    <div class="modal" style="max-width:560px;">
+        <h3 id="tituloModal">Nueva Actividad</h3>
+        <div id="mensajeModal" class="mensaje" style="margin-top:12px;"></div>
+        <div class="form-grid" style="margin-top:16px;">
+            <div class="campo" style="grid-column:1/-1;">
+                <label>Nombre de la Actividad</label>
+                <input id="m-nombre" type="text" placeholder="Ej: DPCyF">
+            </div>
+            <div class="campo" style="grid-column:1/-1;">
+                <label>Descripción</label>
+                <input id="m-descripcion" type="text" placeholder="Breve descripción">
+            </div>
+            <div class="campo">
+                <label>Responsable</label>
+                <input id="m-responsable" type="text" placeholder="Nombre del responsable">
+            </div>
+            <div class="campo">
+                <label>Día</label>
+                <select id="m-dia">
+                    <option value="LUNES">Lunes</option>
+                    <option value="MARTES">Martes</option>
+                    <option value="MIERCOLES">Miércoles</option>
+                    <option value="JUEVES">Jueves</option>
+                    <option value="VIERNES">Viernes</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label>Hora Inicio</label>
+                <select id="m-horaInicio">
+                    <option value="8">08:00</option>
+                    <option value="9">09:00</option>
+                    <option value="10">10:00</option>
+                    <option value="11">11:00</option>
+                    <option value="12">12:00</option>
+                    <option value="13">13:00</option>
+                    <option value="14">14:00</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label>Hora Fin</label>
+                <select id="m-horaFin">
+                    <option value="9">09:00</option>
+                    <option value="10">10:00</option>
+                    <option value="11">11:00</option>
+                    <option value="12">12:00</option>
+                    <option value="13">13:00</option>
+                    <option value="14">14:00</option>
+                    <option value="15">15:00</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-btns">
+            <button class="btn btn-secondary" onclick="cerrarModalActividad()">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarActividad()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CONFIRMAR ELIMINAR -->
+<div class="modal-overlay" id="modalEliminar">
+    <div class="modal">
+        <h3>⚠️ Confirmar eliminación</h3>
+        <p id="textoEliminar">¿Estás seguro que querés eliminar esta actividad?</p>
+        <div class="modal-btns">
+            <button class="btn btn-secondary" onclick="cerrarModalEliminar()">Cancelar</button>
+            <button class="btn btn-danger" onclick="confirmarEliminar()">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

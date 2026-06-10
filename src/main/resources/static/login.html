@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Casas Sociales</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="login-wrap">
+    <div class="login-box">
+        <div class="login-logo">🏛️</div>
+        <h2>Casas Sociales</h2>
+        <p class="subtitle">Acceso para administradores</p>
+
+        <div id="mensajeLogin" class="mensaje"></div>
+
+        <div class="campo">
+            <label>Usuario</label>
+            <input type="text" id="username" placeholder="Tu usuario" autocomplete="username">
+        </div>
+        <div class="campo">
+            <label>Contraseña</label>
+            <input type="password" id="password" placeholder="Tu contraseña" autocomplete="current-password"
+                   onkeydown="if(event.key==='Enter') login()">
+        </div>
+        <button class="btn btn-primary" onclick="login()">Ingresar</button>
+
+        <div style="margin-top:18px;">
+            <a href="index.html" style="font-size:0.85rem;color:var(--gris-texto);text-decoration:none;">← Volver a consulta pública</a>
+        </div>
+    </div>
+</div>
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Social</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="index.html">🏛️ Casas Social <span>| Hogar de Cristo </span></a>
+    <div class="navbar-links">
+        <a href="index.html" class="active">Consulta</a>
+        <a href="login.html">Acceso Administradores</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- CARDS ESTADÍSTICA: ocultas por defecto, se muestran solo con filtro activo -->
+    <div class="cards-grid" id="statsCards" style="display:none;">
+        <div class="stat-card">
+            <h3>Resultados</h3>
+            <div class="numero" id="statActividades">-</div>
+        </div>
+        <div class="stat-card">
+            <h3>Casas</h3>
+            <div class="numero" id="statCasas">-</div>
+        </div>
+        <div class="stat-card">
+            <h3>Barrios</h3>
+            <div class="numero" id="statBarrios">-</div>
+        </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros">
+        <div class="filtro-grupo">
+            <label>Casa</label>
+            <select id="filtroCasa">
+                <option value="">Todas</option>
+            </select>
+        </div>
+        <div class="filtro-grupo">
+            <label>Día</label>
+            <select id="filtroDia">
+                <option value="">Todos</option>
+                <option value="LUNES">Lunes</option>
+                <option value="MARTES">Martes</option>
+                <option value="MIERCOLES">Miércoles</option>
+                <option value="JUEVES">Jueves</option>
+                <option value="VIERNES">Viernes</option>
+            </select>
+        </div>
+        <div class="filtro-grupo">
+            <label>Barrio</label>
+            <select id="filtroBarrio">
+                <option value="">Todos</option>
+            </select>
+        </div>
+        <div class="filtro-grupo">
+            <label>Servicio</label>
+            <input type="text" id="filtroActividad" placeholder="Buscar servicio...">
+        </div>
+        <button class="btn btn-limpiar" onclick="limpiarFiltros()">Limpiar</button>
+    </div>
+
+    <!-- VISTA CRONOGRAMA / LISTA -->
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Cronograma Semanal</h2>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <span class="sub" id="totalResultados"></span>
+                <button class="btn btn-secondary btn-sm" onclick="toggleVista('cronograma')" id="btnCronograma">📅 Cronograma</button>
+                <button class="btn btn-secondary btn-sm" onclick="toggleVista('lista')" id="btnLista">☰ Lista</button>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div id="vistaCronograma"></div>
+            <div id="vistaLista" style="display:none;"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL DETALLE ACTIVIDAD -->
+<div class="modal-overlay" id="modalDetalle">
+    <div class="modal">
+        <h3 id="md-nombre">-</h3>
+        <p id="md-descripcion" style="margin-bottom:14px;"></p>
+        <div class="form-grid" style="margin-bottom:0;">
+            <div class="campo"><label>Casa Social</label><span id="md-casa" style="font-weight:600;color:var(--azul-oscuro);"></span></div>
+            <div class="campo"><label>Barrio</label><span id="md-barrio" style="font-weight:600;color:var(--azul-oscuro);"></span></div>
+            <div class="campo"><label>Día</label><span id="md-dia" style="font-weight:600;color:var(--azul-oscuro);"></span></div>
+            <div class="campo"><label>Horario</label><span id="md-horario" style="font-weight:600;color:var(--azul-oscuro);"></span></div>
+            <div class="campo"><label>Responsable</label><span id="md-responsable" style="font-weight:600;color:var(--azul-oscuro);"></span></div>
+        </div>
+        <div class="modal-btns" style="margin-top:22px;">
+            <button class="btn btn-secondary" onclick="cerrarModal()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/index.js"></script>
+</body>
+</html>

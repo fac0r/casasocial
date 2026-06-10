@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin - Casas Sociales</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="index.html">🏛️ Casas Sociales <span>| Super Admin</span></a>
+    <div class="navbar-links">
+        <span id="navNombre" style="color:rgba(255,255,255,0.75);font-size:0.85rem;padding:7px 10px;"></span>
+        <a href="admin.html">Panel Admin</a>
+        <a href="index.html">Ver sitio</a>
+        <button onclick="logout()">Salir</button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div id="mensajeSA" class="mensaje"></div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('casas')">🏛️ Casas Sociales</button>
+        <button class="tab" onclick="switchTab('usuarios')">👤 Administradores</button>
+    </div>
+
+    <!-- TAB CASAS -->
+    <div id="tab-casas" class="tab-content active">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Casas Sociales</h2>
+                <button class="btn btn-primary btn-sm" onclick="abrirModalCasa()">+ Nueva Casa Social</button>
+            </div>
+            <div class="panel-body">
+                <div class="tabla-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Barrio</th>
+                            <th>Localidad</th>
+                            <th>Dirección</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tablaCasas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB USUARIOS -->
+    <div id="tab-usuarios" class="tab-content">
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Administradores</h2>
+                <button class="btn btn-primary btn-sm" onclick="abrirModalUsuario()">+ Nuevo Administrador</button>
+            </div>
+            <div class="panel-body">
+                <div class="tabla-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Usuario</th>
+                            <th>Casa Social asignada</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tablaUsuarios"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CASA SOCIAL -->
+<div class="modal-overlay" id="modalCasa">
+    <div class="modal" style="max-width:560px;">
+        <h3 id="tituloCasaModal">Nueva Casa Social</h3>
+        <div id="mensajeCasaModal" class="mensaje" style="margin-top:12px;"></div>
+        <div class="form-grid" style="margin-top:16px;">
+            <div class="campo" style="grid-column:1/-1;">
+                <label>Nombre</label>
+                <input id="c-nombre" type="text" placeholder="Nombre de la casa social">
+            </div>
+            <div class="campo" style="grid-column:1/-1;">
+                <label>Dirección</label>
+                <input id="c-direccion" type="text" placeholder="Calle y número">
+            </div>
+            <div class="campo">
+                <label>Barrio</label>
+                <input id="c-barrio" type="text" placeholder="Barrio">
+            </div>
+            <div class="campo">
+                <label>Localidad</label>
+                <input id="c-localidad" type="text" placeholder="Localidad">
+            </div>
+            <div class="campo">
+                <label>Teléfono</label>
+                <input id="c-telefono" type="text" placeholder="Teléfono">
+            </div>
+            <div class="campo">
+                <label>Email</label>
+                <input id="c-email" type="email" placeholder="email@ejemplo.com">
+            </div>
+        </div>
+        <div class="modal-btns">
+            <button class="btn btn-secondary" onclick="cerrarModalCasa()">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarCasa()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL USUARIO -->
+<div class="modal-overlay" id="modalUsuario">
+    <div class="modal" style="max-width:480px;">
+        <h3 id="tituloUsuarioModal">Nuevo Administrador</h3>
+        <div id="mensajeUsuarioModal" class="mensaje" style="margin-top:12px;"></div>
+        <div class="form-grid" style="margin-top:16px;">
+            <div class="campo" style="grid-column:1/-1;">
+                <label>Nombre completo</label>
+                <input id="u-nombre" type="text" placeholder="Nombre y apellido">
+            </div>
+            <div class="campo">
+                <label>Usuario (login)</label>
+                <input id="u-username" type="text" placeholder="usuario.login">
+            </div>
+            <div class="campo">
+                <label>Contraseña</label>
+                <input id="u-password" type="password" placeholder="Contraseña">
+            </div>
+            <div class="campo" style="grid-column:1/-1;">
+                <label>Casa Social asignada</label>
+                <select id="u-casaSocialId">
+                    <option value="">Sin asignar</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-btns">
+            <button class="btn btn-secondary" onclick="cerrarModalUsuario()">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarUsuario()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/superadmin.js"></script>
+</body>
+</html>
