@@ -424,11 +424,20 @@ tbody td {
 }
 
 /* ===== CRONOGRAMA ===== */
+
+/* Wrapper con scroll horizontal en móvil */
+.cronograma-outer {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* El grid adapta columnas según cuántos días se muestran (inyectado por JS via style) */
 .cronograma-grid {
-    display: grid;
-    grid-template-columns: 70px repeat(5, 1fr);
     gap: 4px;
     font-size: 0.82rem;
+    /* grid-template-columns se setea dinámicamente desde JS */
+    display: grid;
+    min-width: 0;
 }
 
 .crono-header {
@@ -440,6 +449,7 @@ tbody td {
     border-radius: 4px;
     font-size: 0.75rem;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .crono-hora {
@@ -452,6 +462,7 @@ tbody td {
     display: flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
 }
 
 .crono-celda {
@@ -474,6 +485,14 @@ tbody td {
 
 .crono-celda.ocupada:hover { background: #d0e4f7; }
 
+.crono-actividad-item {
+    cursor: pointer;
+    padding: 2px 0;
+    transition: opacity 0.12s;
+}
+
+.crono-actividad-item:hover { opacity: 0.75; }
+
 .crono-actividad-nombre {
     font-weight: 600;
     color: var(--azul-medio);
@@ -485,6 +504,22 @@ tbody td {
     color: var(--gris-texto);
     font-size: 0.72rem;
     margin-top: 2px;
+}
+
+/* Separador entre actividades apiladas en la misma celda */
+.crono-separador {
+    height: 1px;
+    background: var(--azul-borde);
+    margin: 4px 0;
+}
+
+/* Hint de scroll solo en móvil */
+.scroll-hint {
+    display: none;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--gris-texto);
+    padding: 5px 0 8px;
 }
 
 /* ===== LOGIN ===== */
@@ -564,13 +599,15 @@ tbody td {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-    .cronograma-grid { grid-template-columns: 50px repeat(5, 1fr); font-size: 0.72rem; }
-    .crono-header, .crono-hora { font-size: 0.67rem; padding: 6px 3px; }
+    .scroll-hint { display: block; }
     .filtros { flex-direction: column; gap: 10px; }
     .filtro-grupo { min-width: 100%; }
     .cards-grid { grid-template-columns: repeat(2, 1fr); }
     .form-grid { grid-template-columns: 1fr; }
     .navbar-brand span { display: none; }
+    /* En móvil con 1 solo día filtrado, las celdas quedan grandes y legibles sin scroll */
+    .crono-celda { min-height: 52px; }
+    .crono-actividad-nombre { font-size: 0.85rem; }
 }
 
 @media (max-width: 420px) {

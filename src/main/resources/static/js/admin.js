@@ -66,7 +66,7 @@ function renderTablaAdmin() {
             <td><span class="${a.activa !== false ? 'badge-activa' : 'badge-inactiva'}">${a.activa !== false ? 'Activa' : 'Inactiva'}</span></td>
             <td class="acciones">
                 <button class="btn btn-warning btn-sm" onclick="abrirModalActividad(${a.id})">Editar</button>
-                <button class="btn btn-secondary btn-sm" onclick="toggleActividad(${a.id})">Toggle</button>
+                <button class="btn btn-sm ${a.activa !== false ? 'btn-secondary' : 'btn-primary'}" onclick="toggleActividad(${a.id}, ${a.activa !== false})">${a.activa !== false ? '⏸ Desactivar' : '▶ Activar'}</button>
                 <button class="btn btn-danger btn-sm" onclick="abrirEliminar(${a.id}, '${a.nombre.replace(/'/g,"\\'")}')">Eliminar</button>
             </td>
         </tr>`).join('');
@@ -141,10 +141,11 @@ async function guardarActividad() {
     }
 }
 
-async function toggleActividad(id) {
+async function toggleActividad(id, estabaActiva) {
     try {
         await fetch(`${API}/admin/actividades/${id}/toggle`, { method: 'PATCH', headers: authHeaders() });
         cargarActividades();
+        showMsg(document.getElementById('mensajeAdmin'), estabaActiva ? '⏸ Servicio desactivado (no visible al público)' : '▶ Servicio activado (visible al público)', estabaActiva ? 'error' : 'ok');
     } catch (e) { console.error(e); }
 }
 

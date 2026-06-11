@@ -57,6 +57,7 @@ public class Dtos {
         private String dia;
         private Integer horaInicio;
         private Integer horaFin;
+        private boolean activa;
     }
 
     @Data

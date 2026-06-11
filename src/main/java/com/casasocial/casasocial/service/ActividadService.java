@@ -103,7 +103,8 @@ public class ActividadService {
                 a.getResponsable(),
                 a.getDia().name(),
                 a.getHoraInicio(),
-                a.getHoraFin()
+                a.getHoraFin(),
+                a.isActiva()
         );
     }
 }

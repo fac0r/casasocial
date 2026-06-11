@@ -9,30 +9,14 @@
 <body>
 
 <nav class="navbar">
-    <a class="navbar-brand" href="index.html">🏛️ Casas Social <span>| Hogar de Cristo </span></a>
+    <a class="navbar-brand" href="index.html">🏛️ Casa Social <span>| Hogar de Cristo</span></a>
     <div class="navbar-links">
         <a href="index.html" class="active">Consulta</a>
-        <a href="login.html">Acceso Administradores</a>
+        <div id="navAcceso"></div>
     </div>
 </nav>
 
 <div class="container">
-
-    <!-- CARDS ESTADÍSTICA: ocultas por defecto, se muestran solo con filtro activo -->
-    <div class="cards-grid" id="statsCards" style="display:none;">
-        <div class="stat-card">
-            <h3>Resultados</h3>
-            <div class="numero" id="statActividades">-</div>
-        </div>
-        <div class="stat-card">
-            <h3>Casas</h3>
-            <div class="numero" id="statCasas">-</div>
-        </div>
-        <div class="stat-card">
-            <h3>Barrios</h3>
-            <div class="numero" id="statBarrios">-</div>
-        </div>
-    </div>
 
     <!-- FILTROS -->
     <div class="filtros">
@@ -66,13 +50,13 @@
         <button class="btn btn-limpiar" onclick="limpiarFiltros()">Limpiar</button>
     </div>
 
-    <!-- VISTA CRONOGRAMA / LISTA -->
+    <!-- CRONOGRAMA / LISTA -->
     <div class="panel">
         <div class="panel-header">
             <h2>Cronograma Semanal</h2>
             <div style="display:flex;gap:8px;align-items:center;">
                 <span class="sub" id="totalResultados"></span>
-                <button class="btn btn-secondary btn-sm" onclick="toggleVista('cronograma')" id="btnCronograma">📅 Cronograma</button>
+                <button class="btn btn-primary btn-sm" onclick="toggleVista('cronograma')" id="btnCronograma">📅 Cronograma</button>
                 <button class="btn btn-secondary btn-sm" onclick="toggleVista('lista')" id="btnLista">☰ Lista</button>
             </div>
         </div>
@@ -84,7 +68,7 @@
 
 </div>
 
-<!-- MODAL DETALLE ACTIVIDAD -->
+<!-- MODAL DETALLE -->
 <div class="modal-overlay" id="modalDetalle">
     <div class="modal">
         <h3 id="md-nombre">-</h3>
@@ -103,5 +87,21 @@
 </div>
 
 <script src="js/index.js"></script>
+<script>
+    // Detectar si hay sesión activa y mostrar acceso al panel sin pedir login
+    (function() {
+        const user = JSON.parse(sessionStorage.getItem('user') || 'null');
+        const token = sessionStorage.getItem('token');
+        const nav = document.getElementById('navAcceso');
+        if (user && token) {
+            const panel = user.rol === 'SUPERADMIN' ? 'superadmin.html' : 'admin.html';
+            nav.innerHTML = `
+                <span style="color:rgba(255,255,255,0.6);font-size:0.82rem;padding:7px 6px;">${user.nombre}</span>
+                <a href="${panel}">← Volver al panel</a>`;
+        } else {
+            nav.innerHTML = `<a href="login.html">Acceso Administradores</a>`;
+        }
+    })();
+</script>
 </body>
 </html>
